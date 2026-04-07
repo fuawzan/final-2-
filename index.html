@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Imko 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family:Poppins;
+  overflow:hidden;
+}
+
+/* LOCK SCREEN */
+.lock{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#ff7eb3;
+  z-index:10;
+}
+.lock input{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  text-align:center;
+}
+.lock button{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+/* ENVELOPE */
+.envelope{
+  width:360px;
+  height:230px;
+  background:white;
+  position:relative;
+  border-radius:15px;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+  cursor:pointer;
+  display:none;
+}
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff4d6d;
+  clip-path:polygon(0 0,100% 0,50% 55%);
+  transform-origin:top;
+  transition:1s;
+  z-index:3;
+}
+
+.letter{
+  position:absolute;
+  width:90%;
+  height:210px;
+  background:white;
+  top:10px;
+  left:5%;
+  border-radius:10px;
+  padding:20px;
+  transform:translateY(130%);
+  transition:1s;
+  z-index:2;
+  overflow:hidden;
+}
+
+.open .flap{transform:rotateX(180deg)}
+.open .letter{transform:translateY(-20px)}
+
+h1{
+  font-family:'Great Vibes';
+  font-size:34px;
+  text-align:center;
+  color:#ff4d6d;
+}
+
+p{
+  font-size:14px;
+  margin-top:10px;
+  text-align:center;
+}
+
+/* TYPING EFFECT */
+.typing{
+  border-right:2px solid;
+  white-space:nowrap;
+  overflow:hidden;
+  width:0;
+  animation:typing 5s steps(60,end) forwards;
+}
+@keyframes typing{
+  to{width:100%}
+}
+
+/* HEART BG */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* BIG HEART */
+.big-heart{
+  position:absolute;
+  font-size:120px;
+  color:rgba(255,0,100,.2);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+
+/* FIREWORKS */
+.firework{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+
+/* 3D ROSE */
+.rose3d {
+  position: absolute;
+  bottom: -60px;
+  right: -40px;
+  width: 100px;
+  height: 100px;
+  transform-style: preserve-3d;
+  animation: spinRose 6s linear infinite;
+}
+
+.rose3d span {
+  position: absolute;
+  font-size: 60px;
+}
+
+.rose3d span:nth-child(1) { transform: rotateY(0deg) translateZ(40px); }
+.rose3d span:nth-child(2) { transform: rotateY(90deg) translateZ(40px); }
+.rose3d span:nth-child(3) { transform: rotateY(180deg) translateZ(40px); }
+.rose3d span:nth-child(4) { transform: rotateY(270deg) translateZ(40px); }
+
+@keyframes spinRose {
+  from { transform: rotateY(0deg) rotateX(10deg); }
+  to { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+/* NAME ANIMATION */
+.name-anim {
+  font-family: 'Great Vibes';
+  font-size: 40px;
+  text-align: center;
+  color: #ff4d6d;
+  text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff85a2, 0 0 30px #ffb3c6;
+  animation: glow 2s ease-in-out infinite alternate, floatName 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff4d6d; }
+  to { text-shadow: 0 0 25px #ff85a2, 0 0 40px #ffb3c6; }
+}
+
+@keyframes floatName {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+  to { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <h2>Enter Password 💌</h2>
+  <input type="password" id="pass" placeholder="nickname">
+  <button onclick="unlock()">Open</button>
+</div>
+
+<div class="big-heart">❤</div>
+
+<div class="envelope" id="env" onclick="openEnvelope()">
+  <div class="flap"></div>
+  <div class="letter">
+    <h1 class="name-anim">IMKO 💖</h1>
+    <p class="typing" id="msg">
+      I love you so much and i miss you alot and i cant wait to see you again ❤️
+    </p>
+    <div class="rose3d">
+    <span>🌹</span>
+    <span>🌹</span>
+    <span>🌹</span>
+    <span>🌹</span>
+  </div>
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-love.mp3"></audio>
+
+<script>
+function unlock(){
+  if(document.getElementById('pass').value.toLowerCase()==='bobbo'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('env').style.display='block';
+    startHearts();
+  } else alert('Wrong password');
+}
+
+function openEnvelope(){
+  document.getElementById('env').classList.toggle('open');
+  document.getElementById('music').play();
+  fireworks();
+}
+
+function startHearts(){
+  setInterval(()=>{
+    let h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='❤';
+    h.style.left=Math.random()*100+'vw';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+
+function fireworks(){
+  for(let i=0;i<50;i++){
+    let f=document.createElement('div');
+    f.className='firework';
+    f.style.left='50%';
+    f.style.top='50%';
+    f.style.setProperty('--x',(Math.random()*200-100)+'px');
+    f.style.setProperty('--y',(Math.random()*200-100)+'px');
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
